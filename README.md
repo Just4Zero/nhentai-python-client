@@ -1,2 +1,3 @@
-# nhentai-python-client
-nhentai client generated with datamodel-code-generator
+# nhentai-client
+
+A nhentai client generated with datamodel-code-generator
