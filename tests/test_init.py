@@ -1,5 +1,6 @@
-from nhentai_client import hello
+from nhentai_client import AsyncClient, Client
 
 
-def test_hello() -> None:
-    assert hello() == "Hello World!"
+def test_import() -> None:
+    Client()
+    AsyncClient()

@@ -13,7 +13,7 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 
-dependencies = ["pydantic>=2.14.4"]
+dependencies = ["httpx2>=2.18.1", "pydantic>=2.14.4"]
 
 [dependency-groups]
 dev = [
@@ -36,7 +36,7 @@ build-backend = "uv_build"
 line-length = 144
 
 [tool.ruff.lint]
-extend-select = ["TC"]
+ignore = ["UP040", "UP044", "UP046", "UP047"]
 
 [tool.ruff.lint.isort]
 combine-as-imports = true
@@ -47,6 +47,7 @@ files = ["src", "tests"]
 strict = true
 pretty = true
 warn_unreachable = true
+plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -104,3 +105,9 @@ field-include-all-keys = true
 
 url = "https://nhentai.net/api/v2/openapi.json"
 output = "src/nhentai_client/schema.py"
+
+generate-client = "httpx2"
+client-output = "src/nhentai_client"
+client-package = "nhentai_client"
+client-model-package = "nhentai_client.schema"
+client-default-base-url = "https://nhentai.net"
