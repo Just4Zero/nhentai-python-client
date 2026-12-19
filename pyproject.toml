@@ -13,10 +13,11 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 
-dependencies = []
+dependencies = ["pydantic>=2.14.4"]
 
 [dependency-groups]
 dev = [
+    "datamodel-code-generator[http,ruff]>=0.114.0",
     "mypy>=2.5.0",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
@@ -69,3 +70,37 @@ relative_files = true
 [tool.coverage.report]
 show_missing = true
 exclude_also = ["if TYPE_CHECKING:", "@overload", "if __name__ == .__main__.:"]
+
+[tool.datamodel-codegen]
+input-file-type = "openapi"
+output-model-type = "pydantic_v2.BaseModel"
+target-python-version = "3.15"
+use-annotated = true
+use-standard-collections = true
+use-union-operator = true
+set-default-enum-member = true
+field-constraints = true
+snake-case-field = true
+reuse-model = true
+formatters = ["ruff-format", "ruff-check"]
+disable-timestamp = true
+openapi-scopes = [
+    "schemas",
+    "paths",
+    "parameters",
+    "tags",
+    "webhooks",
+    "requestbodies",
+    "api",
+]
+include-path-parameters = true
+use-operation-id-as-name = true
+use-status-code-in-response-name = true
+openapi-as-definitions = ["paths-bodies", "ref-components"]
+openapi-include-info-version = true
+use-schema-description = true
+use-field-description = true
+field-include-all-keys = true
+
+url = "https://nhentai.net/api/v2/openapi.json"
+output = "src/nhentai_client/schema.py"
