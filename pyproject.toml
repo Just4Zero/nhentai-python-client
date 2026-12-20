@@ -1,6 +1,6 @@
 [project]
 name = "nhentai-client"
-version = "0.1.0"
+version = "0.0.0"
 description = "A nhentai client"
 readme = "README.md"
 authors = [{ name = "Just4Dev", email = "" }]
